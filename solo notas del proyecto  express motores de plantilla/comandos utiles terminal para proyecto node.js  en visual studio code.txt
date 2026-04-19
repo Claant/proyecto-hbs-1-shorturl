@@ -1,0 +1,43 @@
+=====INSTALACION DE DEPENDENCIAS LOCALES (SE INSTALAN EN EL PROYECTO)====
+
+npm init                => comando para inicializar el package.json (solicita algunos datos)
+node -v                 => indica la version de node.js instalado
+npm init -y             => comando para crear el archivo package.json automáticamente
+npm install moment      => instala un paquete que permite formatear las fechas. al descárgalo se genera una 
+                          dependencia en el archivo package.json del proyecto. Para instalar una version especifica
+                          la version ejemplo: npm install moment@2.19.1  (arroba y la version).
+                          
+                          En el archivo package.json, se registrara lo siguiente:
+                          "dependencias":{ 
+                               "moment": "~2.19.1"
+                          }
+
+                          ~1.2.3 actualiza las versiones parches, por ende actualizara menor > 1.3.0
+			  ^1.2.3 actualiza versiones menores incluyendo parches, por ende actualizara menor > 2.0.0
+npm update moment       => Para actualizar un paquete o dependencia especifico como moment en el ejemplo usamos
+                          update, y la version se actualizara en el package-lock.json
+npm uninstall moment    => Para desinstalar un paquete especifico.
+npm update              => Para actualizar todos las dependencias.
+npm install -D nodemon  => El paquete nodemon actualiza la app cada vez que detecta cambios. -D significa que es solo     
+                           para desarrollo.
+
+			   En el archivo package.json, se registrara lo siguiente:
+                          "devDependencias":{ 
+                               "nodemon": "~2.0.15"
+                          }
+			  devDependencias significa que es solo una dependencia para desarrollo.	
+npm -i                    Para instalar todas las dependencias, cuando sea ha eliminado la carpeta node_modules 
+  
+
+
+
+
+=====INSTALACION DE DEPENDENCIAS GLOBALES (SE INSTALAN EN LA PC Y SE PUEDEN USAR EN CUALQUIER PROYECTO)====
+
+Para revisar e instalar se usa el cmd de windows
+
+npm list -g             => Para revisar los paquetes instalados en el pc.  El comando -g significa instalado de 
+                           manera global.
+npm install -g cowsay   => Para la instalación de un paquete global en el pc. cowsay genera dibujos en ASCSII.
+npm uninstall -g cowsay => Para desinstalar el paquete
+	

@@ -1,0 +1,13 @@
+=====MIDDLEWARE======
+
+Un middleware es un software o componente que actúa como una capa intermedia entre el sistema operativo y las aplicaciones, o entre diferentes aplicaciones, para facilitar la comunicación, el intercambio de datos y la integración de servicios
+
+// middleware para devolver como petición una pagina web
+app.use(express.static('public'))
+
+// con este middleware se puede leer los datos de la vista usando post
+app.use(express.urlencoded({extended:true}))
+
+-cookie-parser:  es un middleware de Express que se utiliza para manejar cookies en las solicitudes HTTP. Su función principal es leer las cookies enviadas por el cliente y ponerlas disponibles en el objeto req.cookies dentro de tus rutas.
+
+-Morgan es un middleware para Express que sirve como logger de solicitudes HTTP. Su función principal es registrar en la consola información sobre cada petición que llega al servidor, lo que facilita el monitoreo y la depuración.

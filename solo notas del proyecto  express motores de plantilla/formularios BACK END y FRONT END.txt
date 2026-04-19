@@ -1,0 +1,46 @@
+=====FORMULARIO EN HTML FRONT END METODO GET======
+
+<form action="/formulario" method="GET">                          => se usa el método GET, donde los datos viajan por la url al 
+<input type ="text" placeholder="nombre" name="nombre">              servidor
+<input type ="text" placeholder="apellido" name="apellido">
+<button type="submit">Enviar</button>
+
+
+=======LADO DEL SERVIDOR BACK END METODO GET====
+
+app.get("/formulario",(req, res) => {				  => se recibe la propiedad formulario, que capturo los datos 					     			     proporcionados por el usuario y envía a través de get.
+console.log(req.query);						  => lee los datos enviados en la url por el método get	
+res.send("formulario enviado..." + req.query.nombre);		  => se envía como respuesta un string. 
+
+
+
+
+
+=====FORMULARIO EN HTML FRONT END METODO POST======
+
+<form action="/formulario" method="GET">                          => usa el método GET, donde los datos viajan por la url al 
+<input type ="text" placeholder="nombre" name="nombre">              servidor
+<input type ="text" placeholder="apellido" name="apellido">
+<button type="submit">Enviar</button>
+
+
+========LADO DEL SERVIDOR BACK END METODO POST====                => envia los datos no por la url sino por el cuerpo de la 
+app.post("/formulario",(req, res) => {                               petición. 
+console.log(req.body);						  => lee los datos enviados en el cuerpo y no url	
+res.send("formulario enviado...");
+
+});
+
+=====EJEMPLO DE MIDDLEWARE======
+
+Un middleware es un software o componente que actúa como una capa intermedia entre el sistema operativo y las aplicaciones, o entre diferentes aplicaciones, para facilitar la comunicación, el intercambio de datos y la integración de servicios
+
+// middleware para devolver como petición una pagina web
+app.use(express.static('public'))
+
+// con este middleware se puede leer los datos de la vista usando post
+app.use(express.urlencoded({extended:true}))
+
+
+
+

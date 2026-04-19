@@ -1,0 +1,46 @@
+=====CREDENCIALES=====
+claude
+CY54DJAeOOo0ifH2
+
+
+==CODIGO CONEXION A MONGODB============
+mongodb+srv://claude:CY54DJAeOOo0ifH2@cluster-express.bes7ld8.mongodb.net/dbUrlTwitch
+
+
+=====PARA INSTALAR LIBRERIA DE NODE.JS MONGOOSE  QUE PERMITE TRABAJAR CON EL MOTOR DE BASE DE DATOS MONGODB====
+npm install mongoose
+
+
+=====PARA GESTIONAR VARIABLES DE ENTORNO=====
+npm install dotenv
+
+====A NIVEL RAIZ DEL PROYECTO CREAR LOS ARCHIVOS .ENV  Y .GITIGNORE==
+
+En el archivo .gitignore se deben registrar este texto 
+node_modules
+.env
+Esto permite que estos modulos no se suban a github
+
+
+En el archivo .env registramos la variable de entorno que es el codigo de conexión. 
+
+
+======PARA DEFINIR UN ESQUEMA EN MONGODB USANDO MONGOOSE=====
+
+npm install nanoid                       => Librería de node.js que genera ids únicos.    
+
+
+const Url = mongoose.Model('Url', urlShema)       => Aquí conviertes el schema en un modelo llamado "Url".
+module.exports= Url                                  Ese modelo corresponde a una colección en MongoDB (por defecto, Mongoose pluraliza el nombre, 
+                                                     así que se llamará urls).
+                                                     El modelo es el que te da acceso a métodos como:
+                                                     .find()
+                                                     .findOne()
+                                                     .save()
+                                                     .updateOne()
+                                                     .deleteOne()
+						     module.exports=Url exportación.	
+
+
+
+    

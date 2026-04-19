@@ -1,0 +1,89 @@
+====GENERADOR DE APLICACIONES EXPRESS====
+Esta herramienta se utiliza para crear rápidamente un esqueleto de aplicación.
+
+npm install express-generador -g                                                  => se instalara de manera global en el cmd.
+
+
+
+=====CREAMOS UNA CARPETA EN EL ESCRITORIO======
+generador
+Luego hacemos nos dirigimos a la ruta de la carpeta creada mediante CMD
+
+
+=====UNA VEZ EN LA RUTA DE LA CARPETA EJECUTAMOS EL SIGUIENTE COMANDO=====
+express --vie=ejs myApp-1							  => comando para crear la arquitectura de la app web
+										     Crea la estructura, modulos, package-json y sistema
+										     de plantillas.
+										  => EJS: es un motor de plantillas para Node.js y 
+                                                                                     Express que permite incrustar código JavaScript 
+                                                                                     directamente dentro de archivos HTML. Su objetivo es 
+                                                                                     generar páginas dinámicas de manera sencilla,  
+                                                                                     manteniendo la estructura del HTML tradicional y 
+                                                                                     añadiendo lógica mínima para mostrar datos.
+
+
+=====DESDE VISUAL STUDIO SE ABRE LA CARPETA myApp-1=====
+
+Ahora desde visual studio code, se abre la carpeta myApp-1, y desde la 
+terminal ejecutamos el comando para instalar las dependencias
+
+npm install									  => comando para instalar las dependencias	
+
+
+=====DESDE LA TERMINAL DE VISUAL STUDIO CODE=======
+
+npm init -y				=>  crea un archivo package.json
+npm install -D nodemon                  =>  instala nodemon para actualización automática de la app.
+npm install express                     =>  instala express
+npm run dev	                        =>  levanta el servidor ejecuta y corre nodemon
+
+
+
+=======PARA INICIAR UNA APP CON EXPRESS (EN EL MODULO INDEX.JS)=====
+
+const express = require('express')
+const app= express()
+
+
+
+=======DEFINIR UNA RUTA EN EL SERVIDOR EXPRESS (EN EL MODULO INDEX.JS)=====
+
+app.get("/", (req, res) => {
+res.send("estas solicitando la ruta raíz")
+
+ })
+
+
+=======PARA EXPONER UNA PAGINA ESTATICA O UNA RUTA COMENZAMOS CON CREAR EL DIRECTORIO Y EL ARCHIVO====
+
+Creamos en el proyecto el directorio Public y al interior de este el archivo index.html
+
+=======AHORA PARA EXPONER LA PAGINA USAMOS MIDDLEWARE================
+
+app.use (express.static(_dirname + "/public"));                                  => llamamos a middleware, y exponemos el archivo index.html 
+										    que esta en el directorio public, y que todo lo que esta
+										    esta carpeta public va a estar expuesto y va ser static 	
+
+=======MOTORES DE PLANTILLA EXPRESS HANDLEBARS======
+
+npm install express-handlebars				=> comando para instalación		
+
+
+=======EN EL ARCHIVO INDEX.JS=================
+
+
+
+const {create} = require("express-handlebars");			=> iniciamos express handlebars
+
+            
+const hbs = create({                                            => recibe la configuraciones de express handlebars
+extname: ".hbs",
+});
+
+
+app.engine(".hbs", hbs.engine);                                 => configuración motor de plantilla de express handlebars
+app.set("view engine", ".hbs");					=> la extensión va a ser .hbs	 
+app.set("views", "./views");					=> va estar dentro de la carpeta views	
+
+
+

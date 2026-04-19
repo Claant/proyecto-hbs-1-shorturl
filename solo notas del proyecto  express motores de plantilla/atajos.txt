@@ -1,0 +1,3 @@
+shift + tecla signo de interrogación + enter          = crea una estructura básica pagina web en html
+control + c                                           = para terminar proceso en ejecución en la terminal de comandos
+tecla punto + windows                                 = proporciona emoticones           

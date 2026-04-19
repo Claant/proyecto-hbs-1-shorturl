@@ -1,0 +1,16 @@
+===MARGEN INFERIOR=====
+mb-0	margen inferior 0	0
+mb-1	margen inferior pequeño	0.25rem (≈4px)
+mb-2	margen inferior medio	0.5rem (≈8px)
+mb-3	margen inferior mayor	1rem (≈16px)
+mb-4	margen inferior grande	1.5rem (≈24px)
+mb-5	margen inferior muy grande	3rem (≈48px)
+
+
+===MARGEN SUPERIOR=====
+mt-0	margen superior 0	0
+mt-1	margen superior pequeño	0.25rem (≈4px)
+mt-2	margen superior medio	0.5rem (≈8px)
+mt-3	margen superior mayor	1rem (≈16px)
+mt-4	margen superior grande	1.5rem (≈24px)
+mt-5	margen superior muy grande	

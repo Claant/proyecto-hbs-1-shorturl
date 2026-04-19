@@ -1,0 +1,65 @@
+
+=====CREANDO UN SERVIDOR NATIVO CON HTTP==========
+
+
+const http = require('http')                           =   inicio de un script para trabajar con el módulo nativo 
+                                                           http. Este módulo sirve para crear servidores web básicos o 
+                                                           clientes HTTP sin necesidad de librerías externas.
+const port = 5000				       =   guarda en una constante el número de puerto en el que tu  
+                                                           servidor va a escuchar las conexiones. En Node.js, cuando 
+                                                           usas el módulo http, normalmente se combina con 
+                                                           server.listen(port) para que el servidor quede disponible en 
+                                                           esa dirección.
+
+const server = http.createServer((req, res) =>{        =   creando un servidor HTTP básico en Node.js. La función que 
+                                                           pasas como parámetro ((req, res) => { ... }) es el
+res.end ('Esta es la respuesta')                           callback que se ejecuta cada vez que el servidor recibe                       
+})                                                         una petición.
+							   res.end, lo que haces es finalizar la respuesta HTTP y 
+                                                           enviar ese texto al cliente 	
+
+
+server.listen(port, () => console.log(''funcionando)); =   esta indicando que tu servidor HTTP se ponga a escuchar en
+                                                           el puerto definido (en tu caso port = 5000) y que, una vez 
+                                                           que esté listo, ejecute la función de callback.
+
+
+====PARA LEVANTAR EL SERVIDOR====
+
+npm run dev					       =   comando para levantar el servidor.
+
+
+====USANDO FRAMEWORK EXPRESS PARA CREAR UN SERVIDOR=====
+
+
+npm install express                                    =  instalar en forma local el framework express
+
+
+const express = require('express')                     =  en la pagina principal index, insertar este codigo para crear   
+const app = express()                                     servidor usando express 
+const port = 5000
+
+app.get('/', (req, res) => {
+res.send('visitas de la pagina de inicio')
+})
+
+app.listen(port, () => console.log('bienvenido 👍'));
+
+
+npm run dev                                            =  comando para levantar el servidor	
+
+
+
+
+=======USANDO MIDDLEWARE PARA DEVOLVER COMO RESPUESTA A UNA PETICION UNA PAGINA WEB====
+
+
+///En la pagina index.js del proyecto se inserta el siguiente codigo:
+
+app.use(express.static('public'))
+
+///Luego se crea un directorio de nombre public, que contendrá la pagina web, que se enviara como respuesta a la petición del cliente.
+
+
+
+
